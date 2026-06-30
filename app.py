@@ -112,7 +112,7 @@ def scrape_instagram(post_url, limit=None, filter_type='all', min_mentions=3):
 # TIKTOK - tikwm pagination + pikkik fallback
 # ============================================================
 def resolve_tiktok_url(video_url):
-    match = re.search(r'/video/(\d+)', video_url)
+    match = re.search(r'/(?:video|photo)/(\d+)', video_url)
     if match:
         return match.group(1)
     try:
@@ -123,7 +123,7 @@ def resolve_tiktok_url(video_url):
         for line in result.stdout.split('\n'):
             if 'location:' in line.lower():
                 loc = line.split(':', 1)[1].strip()
-                m = re.search(r'/video/(\d+)', loc)
+                m = re.search(r'/(?:video|photo)/(\d+)', loc)
                 if m:
                     return m.group(1)
     except:
